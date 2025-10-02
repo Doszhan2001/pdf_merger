@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Merger Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Объединение PDF файлов</h1>
+            <p>Загрузите ZIP архив с PDF файлами для их объединения в один документ</p>
+        </header>
+
+        <!-- Убираем курсор-pointer со всей области если не хотим кликабельность -->
+        <div class="upload-area" id="uploadArea" style="cursor: default;">
+            <div class="upload-content">
+                <div class="upload-icon">📁</div>
+                <h3>Перетащите ZIP файл сюда</h3>
+                <p>или</p>
+                <!-- ТОЛЬКО эта кнопка открывает выбор файла -->
+                <label for="fileInput" class="file-label" style="cursor: pointer;">
+                    Выберите файл
+                </label>
+                <input type="file" id="fileInput" accept=".zip" hidden>
+            </div>
+        </div>
+
+        <div class="progress-area" id="progressArea" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Обработка...</p>
+        </div>
+
+        <div class="result-area" id="resultArea" style="display: none;">
+            <div class="success-message">
+                <div class="success-icon">✅</div>
+                <h3 id="successMessage">Файлы успешно объединены!</h3>
+                <a href="#" id="downloadLink" class="download-btn">Скачать объединенный PDF</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
